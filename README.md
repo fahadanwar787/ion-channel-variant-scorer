@@ -4,11 +4,11 @@ Using Carbon-3B to score neurological ion channel mutations from ClinVar.
 
 ## Background
 
-I took a neuroscience course through MITES and got kind of obsessed with ion channels — the proteins that control how neurons fire. SCN1A, KCNQ2, CACNA1A — these genes encode the channels that set the electrical rhythm of the brain, and mutations in them cause some of the most severe neurological conditions we know of: Dravet syndrome, neonatal epilepsy, familial hemiplegic migraine.
+I took a neuroscience course through MITES and got kind of obsessed with the science behind neurons, specifically how ion channels work. SCN1A, KCNQ2, CACNA1A — these genes encode the channels that help coordinate neuron firings, and mutations in them cause some of the most severe neurological conditions we know of: Dravet syndrome, neonatal epilepsy, familial hemiplegic migraine.
 
-When HuggingFace released Carbon-3B earlier this year — a 3 billion parameter language model trained on DNA sequences instead of text — I saw an obvious question: can a model that learned what "normal" DNA looks like tell the difference between a mutation that destroys a sodium channel and one that does nothing? That's what this project tries to find out.
+When HuggingFace released Carbon-3B earlier this month, I saw an obvious question: can a model that learned what "normal" DNA looks like tell the difference between a mutation that destroys a sodium channel and one that does nothing? That's what this project tries to find out.
 
-I'm an incoming freshman at UCSD double majoring in Electrical Engineering and Cognitive Science, with the goal of working on BCI technology. My view is that the next frontier in both fields is the interface between engineered systems and biological ones — and understanding how genetic variation affects neural excitability sits right at that intersection.
+I'm an incoming freshman at UCSD double-majoring in Electrical Engineering and Cognitive Science, with the goal of working on BCI technology. My view is that the next frontier in both fields is the interface between engineered systems and biological ones, and understanding how genetic variation affects neural excitability sits right at that intersection.
 
 ## What It Does
 
@@ -26,7 +26,7 @@ The pipeline has three stages:
 
 Overall AUROC: **0.703**
 
-Random guessing would score 0.5. Carbon-3B's published benchmarks on general ClinVar data are in the 0.85–0.93 range, so 0.703 on this neurological subset is lower — but these are harder cases. Ion channel genes are tricky because many benign variants still look unusual to a model trained on population-level data, and the functional consequences of mutations depend heavily on where in the protein they land, not just the sequence context.
+Random guessing would score 0.5. Carbon-3B's published benchmarks on general ClinVar data are in the 0.85–0.93 range, so 0.703 on this neurological subset is lower, but these are harder cases. Ion channel genes are tricky because many benign variants still look unusual to a model trained on population-level data, and the functional consequences of mutations depend heavily on where in the protein they land, not just the sequence context.
 
 The result is meaningful but not the whole story, which is the point.
 
@@ -34,7 +34,7 @@ The result is meaningful but not the whole story, which is the point.
 
 ## Why Carbon-3B
 
-A few reasons. It's the most efficient DNA language model publicly available right now — competitive with models twice its size, runs fast on a single GPU. It uses 6-mer tokenization, which handles DNA better than character-level approaches. And it was specifically benchmarked on ClinVar and BRCA variant effect prediction, so there was a reasonable prior that it would have signal on pathogenic variants.
+A few reasons. It's one of the most efficient DNA language models publicly available right now, runs fast on a single GPU, and it was specifically benchmarked on ClinVar and BRCA variant effect prediction, so there was a reasonable prior that it would have signal on pathogenic variants.
 
 Also, I saw the release on Twitter and thought it looked interesting. Sometimes that's enough.
 
@@ -51,15 +51,6 @@ You'll need:
 - A GPU with 12GB+ VRAM for local inference, or Google Colab (T4 works fine)
 
 Open `ion_channel_variant_scorer.ipynb` and add your NCBI email and API key to the config cell at the top.
-
-## Repo Structure
-
-```
-ion_channel_variant_scorer.ipynb   # full pipeline
-variant_scores.csv                 # scored variants (200 total)
-variant_scorer_results.png         # ROC curve, score distributions, per-gene boxplots
-README.md
-```
 
 ## Next Steps
 
