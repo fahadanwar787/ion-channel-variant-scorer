@@ -1,12 +1,10 @@
 # Ion Channel Variant Scorer
 
-Using Carbon-3B to score neurological ion channel mutations from ClinVar.
-
 ## Background
 
 I took a neuroscience course through MITES and got kind of obsessed with the science behind neurons, specifically how ion channels work. SCN1A, KCNQ2, CACNA1A — these genes encode the channels that help coordinate neuron firings, and mutations in them cause some of the most severe neurological conditions we know of: Dravet syndrome, neonatal epilepsy, familial hemiplegic migraine.
 
-When HuggingFace released Carbon-3B earlier this month, I saw an obvious question: can a model that learned what "normal" DNA looks like tell the difference between a mutation that destroys a sodium channel and one that does nothing? That's what this project tries to find out.
+When HuggingFace released Carbon-3B earlier this month, I saw an obvious question: can a model that learned what "normal" DNA looks like tell the difference between a mutation that destroys an ion channel and one that does nothing? That's what this project tries to find out.
 
 I'm an incoming freshman at UCSD double-majoring in Electrical Engineering and Cognitive Science, with the goal of working on BCI technology. My view is that the next frontier in both fields is the interface between engineered systems and biological ones, and understanding how genetic variation affects neural excitability sits right at that intersection.
 
@@ -60,9 +58,3 @@ A few directions worth exploring:
 - Compare scores against AlphaMissense predictions on the same variants
 - Test on Variants of Uncertain Significance (VUS) — ClinVar has thousands of unclassified variants that could potentially be triaged this way
 - Combine sequence scores with structural features for a better classifier
-
-## References
-
-- [Carbon-3B model](https://huggingface.co/HuggingFaceBio/Carbon-3B) — HuggingFaceBio
-- [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/) — NCBI
-- [NCBI E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25497/) — sequence retrieval API
