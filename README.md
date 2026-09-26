@@ -4,7 +4,7 @@
 
 I took a neuroscience course through MITES and got kind of obsessed with the science behind neurons, specifically how ion channels work. SCN1A, KCNQ2, CACNA1A — these genes encode the channels that help coordinate neuron firings, and mutations in them cause some of the most severe neurological conditions we know of: Dravet syndrome, neonatal epilepsy, familial hemiplegic migraine.
 
-When HuggingFace released Carbon-3B earlier this month, I saw an obvious question: can a model that learned what "normal" DNA looks like tell the difference between a mutation that destroys an ion channel and one that does nothing? That's what this project tries to find out.
+When HuggingFace released Carbon-3B earlier this month, I wondered: can a model that learned what "normal" DNA looks like tell the difference between a mutation that destroys an ion channel and one that does nothing? That's what this project tries to find out.
 
 I'm an incoming freshman at UCSD double-majoring in Electrical Engineering and Cognitive Science, with the goal of working on BCI technology. My view is that the next frontier in both fields is the interface between engineered systems and biological ones, and understanding how genetic variation affects neural excitability sits right at that intersection.
 
@@ -34,7 +34,7 @@ The result is meaningful but not the whole story, which is the point.
 
 A few reasons. It's one of the most efficient DNA language models publicly available right now, runs fast on a single GPU, and it was specifically benchmarked on ClinVar and BRCA variant effect prediction, so there was a reasonable prior that it would have signal on pathogenic variants.
 
-Also, I saw the release on Twitter and thought it looked interesting. Sometimes that's enough.
+Also, I saw the release on Twitter and thought it looked interesting. Sometimes that's all it takes.
 
 ## Setup
 
